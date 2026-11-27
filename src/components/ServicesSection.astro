@@ -1,0 +1,27 @@
+---
+import Icon from './Icon.astro';
+import { services } from '../data/services';
+import type { Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  heading: string;
+}
+
+const { locale, heading } = Astro.props;
+const items = services[locale];
+---
+
+<section class="services">
+  <h2>{heading}</h2>
+  <div class="service-grid">
+    {items.map((item) => (
+      <a class="service-card" href={item.href}>
+        <span class="service-icon"><Icon name={item.icon} /></span>
+        <h3>{item.title}</h3>
+        <p>{item.blurb}</p>
+        <span class="service-cta">{item.cta} →</span>
+      </a>
+    ))}
+  </div>
+</section>

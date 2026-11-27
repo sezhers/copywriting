@@ -1,6 +1,7 @@
 ---
 import { getEntry, render } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
+import ServicesSection from '../components/ServicesSection.astro';
 
 const entry = await getEntry('pages', 'et/home');
 if (!entry) throw new Error('Missing content entry: et/home');
@@ -10,4 +11,5 @@ const { Content } = await render(entry);
 <Layout locale="et" pageKey="home" title={entry.data.title} description={entry.data.description}>
   <h1>{entry.data.h1}</h1>
   <Content />
+  <ServicesSection locale="et" heading="Meie teenused" />
 </Layout>
