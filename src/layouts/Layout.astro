@@ -1,0 +1,51 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { paths, type Locale } from '../i18n/ui';
+import { SITE_URL, SITE_NAME } from '../consts';
+import '../styles/global.css';
+
+interface Props {
+  locale: Locale;
+  pageKey: keyof (typeof paths)['et'];
+  title: string;
+  description: string;
+}
+
+const { locale, pageKey, title, description } = Astro.props;
+
+const canonicalPath = paths[locale][pageKey as keyof (typeof paths)['et']];
+const canonicalURL = new URL(canonicalPath, SITE_URL);
+
+const alternates = (Object.keys(paths) as Locale[]).map((l) => ({
+  lang: l,
+  href: new URL(paths[l][pageKey as keyof (typeof paths)['et']], SITE_URL).toString(),
+}));
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title} – {SITE_NAME}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(paths.et[pageKey as keyof (typeof paths)['et']], SITE_URL).toString()} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta name="twitter:card" content="summary" />
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <Header locale={locale} pageKey={pageKey} />
+    <main id="content">
+      <slot />
+    </main>
+    <Footer locale={locale} />
+  </body>
+</html>

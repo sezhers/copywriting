@@ -1,0 +1,40 @@
+---
+import { ui, paths, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  pageKey?: keyof (typeof paths)['et'];
+}
+
+const { locale, pageKey = 'home' } = Astro.props;
+const t = ui[locale];
+const p = paths[locale];
+
+const currentPath = Astro.url.pathname;
+
+const otherLocales = (Object.keys(paths) as Locale[]).filter((l) => l !== locale);
+
+function isActive(href: string) {
+  return currentPath === href;
+}
+---
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href={p.home}>Copywriting.ee</a>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href={p.home} aria-current={isActive(p.home) ? 'page' : undefined}>{t.nav.home}</a></li>
+        <li><a href={p.seo} aria-current={isActive(p.seo) ? 'page' : undefined}>{t.nav.seo}</a></li>
+        <li><a href={p.translation} aria-current={isActive(p.translation) ? 'page' : undefined}>{t.nav.translation}</a></li>
+        <li><a href={p.proofreading} aria-current={isActive(p.proofreading) ? 'page' : undefined}>{t.nav.proofreading}</a></li>
+        <li><a href={p.contact} aria-current={isActive(p.contact) ? 'page' : undefined}>{t.nav.contact}</a></li>
+      </ul>
+    </nav>
+    <ul class="lang-switch">
+      {otherLocales.map((l) => (
+        <li><a href={paths[l][pageKey]} hreflang={l}>{l.toUpperCase()}</a></li>
+      ))}
+    </ul>
+  </div>
+</header>

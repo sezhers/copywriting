@@ -1,0 +1,87 @@
+---
+import { ui, type Locale } from '../i18n/ui';
+import { TURNSTILE_SITE_KEY } from '../consts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui[locale].form;
+---
+
+<form id="contact-form" class="contact-form" novalidate>
+  <label>
+    {t.name}
+    <input type="text" name="name" required maxlength="200" autocomplete="name" />
+  </label>
+  <label>
+    {t.email}
+    <input type="email" name="email" required maxlength="200" autocomplete="email" />
+  </label>
+  <label>
+    {t.subject}
+    <input type="text" name="subject" maxlength="200" />
+  </label>
+  <label>
+    {t.message}
+    <textarea name="message" required maxlength="5000" rows="6"></textarea>
+  </label>
+
+  <div class="cf-turnstile" data-sitekey={TURNSTILE_SITE_KEY}></div>
+
+  <button type="submit">{t.send}</button>
+
+  <p class="form-status" role="status" aria-live="polite" hidden></p>
+</form>
+
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+<script define:vars={{ successMessage: t.success, errorMessage: t.error }}>
+  const form = document.getElementById('contact-form');
+  const status = form.querySelector('.form-status');
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    const formData = new FormData(form);
+    const turnstileToken = formData.get('cf-turnstile-response');
+
+    const payload = {
+      name: formData.get('name'),
+      email: formData.get('email'),
+      subject: formData.get('subject'),
+      message: formData.get('message'),
+      turnstileToken,
+    };
+
+    const submitButton = form.querySelector('button[type="submit"]');
+    submitButton.disabled = true;
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+
+      status.hidden = false;
+      if (res.ok && data.success) {
+        status.textContent = successMessage;
+        status.className = 'form-status success';
+        form.reset();
+        if (window.turnstile) window.turnstile.reset();
+      } else {
+        status.textContent = data.error || errorMessage;
+        status.className = 'form-status error';
+      }
+    } catch {
+      status.hidden = false;
+      status.textContent = errorMessage;
+      status.className = 'form-status error';
+    } finally {
+      submitButton.disabled = false;
+    }
+  });
+</script>

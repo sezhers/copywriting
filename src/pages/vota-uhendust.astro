@@ -1,0 +1,15 @@
+---
+import { getEntry, render } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import ContactForm from '../components/ContactForm.astro';
+
+const entry = await getEntry('pages', 'et/vota-uhendust');
+if (!entry) throw new Error('Missing content entry: et/vota-uhendust');
+const { Content } = await render(entry);
+---
+
+<Layout locale="et" pageKey="contact" title={entry.data.title} description={entry.data.description}>
+  <h1>{entry.data.h1}</h1>
+  <Content />
+  <ContactForm locale="et" />
+</Layout>
