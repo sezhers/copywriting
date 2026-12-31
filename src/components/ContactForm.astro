@@ -71,7 +71,6 @@ const t = ui[locale].form;
         status.textContent = successMessage;
         status.className = 'form-status success';
         form.reset();
-        if (window.turnstile) window.turnstile.reset();
       } else {
         status.textContent = data.error || errorMessage;
         status.className = 'form-status error';
@@ -82,6 +81,7 @@ const t = ui[locale].form;
       status.className = 'form-status error';
     } finally {
       submitButton.disabled = false;
+      if (window.turnstile) window.turnstile.reset();
     }
   });
 </script>
