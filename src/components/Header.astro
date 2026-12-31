@@ -21,7 +21,10 @@ function isActive(href: string) {
 
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href={p.home}>Copywriting.ee</a>
+    <a class="brand" href={p.home}>
+      <img src="/favicon.svg" alt="" width="22" height="22" />
+      Copywriting.ee
+    </a>
     <nav aria-label="Main navigation">
       <ul>
         <li><a href={p.home} aria-current={isActive(p.home) ? 'page' : undefined}>{t.nav.home}</a></li>

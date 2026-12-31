@@ -30,6 +30,8 @@ const alternates = (Object.keys(paths) as Locale[]).map((l) => ({
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>{title} – {SITE_NAME}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
@@ -39,7 +41,9 @@ const alternates = (Object.keys(paths) as Locale[]).map((l) => ({
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalURL} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={new URL('/og-image.png', SITE_URL)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={new URL('/og-image.png', SITE_URL)} />
   </head>
   <body>
     <a class="skip-link" href="#content">Skip to content</a>
