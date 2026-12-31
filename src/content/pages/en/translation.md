@@ -11,6 +11,7 @@ In Europe, a standard translation page equals 1,800 characters with spaces, i.e.
 ## What's included
 
 - Translation between Russian, English and German (either direction).
+- Translation from Estonian into Russian, English or German.
 - Terminology and tone adapted to the target language and market — not a literal, word-for-word machine translation.
 - A polished, proofread final text on request.
 

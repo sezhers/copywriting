@@ -11,6 +11,7 @@ Euroopas on tõlke ühe lehekülje standardiks 1800 sümbolit koos tühikutega, 
 ## Mida tõlketeenus sisaldab
 
 - Tõlkimine vene, inglise ja saksa keelesuundadel (mõlemas suunas).
+- Tõlkimine ka eesti keelest vene, inglise või saksa keelde.
 - Terminoloogia ja stiili kohandamine vastavalt sihtkeelele ja -turule — mitte sõnasõnaline masintõlge.
 - Vajadusel viimistletud ja korrektuuritud lõppteksti.
 

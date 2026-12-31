@@ -9,7 +9,7 @@ Copywriting ehk sisuloome on sinu ettevõtte digitaalse nähtavuse alustala – 
 ## Kellele see teenus sobib
 
 - Eesti ettevõtetele ja veebipoodidele, kes soovivad kodulehe teksti, mis toob orgaanilist liiklust, mitte vaid "ilusat teksti".
-- Ettevõtetele, kes tegutsevad mitmekeelselt (eesti, vene, inglise, saksa) ja vajavad sama kvaliteediga sisu igas keeles.
+- Ettevõtetele, kes tegutsevad mitmekeelselt (vene, inglise, saksa) ja vajavad sama kvaliteediga sisu igas keeles.
 - Agentuuridele ja turundusspetsialistidele, kes vajavad usaldusväärset copywriterit alltöövõtuks.
 
 ## Mida SEO copywriting teenus sisaldab
@@ -22,6 +22,6 @@ Copywriting ehk sisuloome on sinu ettevõtte digitaalse nähtavuse alustala – 
 
 ## Miks tellida kodulehe copywriting teenus minult
 
-Olen tegutsenud üle 15 aasta tõlkimise, toimetamise ja sisuloome valdkonnas neljas keeles (eesti, vene, inglise, saksa) ning tunnen nii Eesti turgu kui ka rahvusvahelist konteksti. See tähendab, et sinu kodulehe tekst ei jää "tõlgitud teksti" tunde juurde – iga keeleversioon on kirjutatud nii, nagu see oleks algupärane.
+Olen tegutsenud üle 15 aasta tõlkimise, toimetamise ja sisuloome valdkonnas kolmes keeles (vene, inglise, saksa) ning tunnen nii Eesti turgu kui ka rahvusvahelist konteksti. See tähendab, et sinu kodulehe tekst ei jää "tõlgitud teksti" tunde juurde – iga keeleversioon on kirjutatud nii, nagu see oleks algupärane.
 
 Ära lase käest võimalust, mida korralik, otsimootoritele sõbralik sisu sulle pakkuda võib. [Võta ühendust](/vota-uhendust/) ja küsi hinnapakkumist oma kodulehe tekstidele!

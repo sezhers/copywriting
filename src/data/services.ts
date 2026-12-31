@@ -13,7 +13,7 @@ export const services: Record<Locale, ServiceEntry[]> = {
     {
       icon: 'translate',
       title: 'Tõlkimine',
-      blurb: 'Vene, inglise ja saksa keelesuunal — jõua suurema publikuni ka välisturgudel.',
+      blurb: 'Vene, inglise ja saksa keelesuunal, samuti eesti keelest — jõua suurema publikuni ka välisturgudel.',
       cta: 'Loe lähemalt',
       href: paths.et.translation,
     },
@@ -36,7 +36,7 @@ export const services: Record<Locale, ServiceEntry[]> = {
     {
       icon: 'translate',
       title: 'Translation',
-      blurb: 'Between Russian, English and German — reach a bigger audience in foreign markets.',
+      blurb: 'Between Russian, English and German, plus translation from Estonian — reach a bigger audience abroad.',
       cta: 'Learn more',
       href: paths.en.translation,
     },
@@ -50,7 +50,7 @@ export const services: Record<Locale, ServiceEntry[]> = {
     {
       icon: 'seo',
       title: 'SEO Copywriting',
-      blurb: 'Website copy written for your Estonian audience and for search engines alike.',
+      blurb: 'Website copy written for the Estonian market and for search engines alike.',
       cta: 'Learn more',
       href: paths.en.seo,
     },
@@ -59,7 +59,7 @@ export const services: Record<Locale, ServiceEntry[]> = {
     {
       icon: 'translate',
       title: 'Перевод',
-      blurb: 'Русский, английский, немецкий — выходите на зарубежные рынки и новую аудиторию.',
+      blurb: 'Русский, английский, немецкий, а также перевод с эстонского — выходите на зарубежные рынки.',
       cta: 'Подробнее',
       href: paths.ru.translation,
     },

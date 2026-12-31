@@ -9,7 +9,7 @@ If your business is based in Estonia and you need website copy that works in mor
 ## Who this is for
 
 - Estonian businesses and webshops that want website copy to bring in organic traffic, not just "nice text".
-- Companies operating across languages (Estonian, Russian, English, German) that need the same quality of content in every language, written by the same person rather than patched together with machine translation.
+- Companies operating across languages (Russian, English, German) that need the same quality of content in every language, written by the same person rather than patched together with machine translation.
 - Agencies and marketers who need a reliable copywriter to subcontract to.
 
 ## What's included
@@ -22,6 +22,6 @@ If your business is based in Estonia and you need website copy that works in mor
 
 ## Why work with me
 
-I've spent over 15 years translating, proofreading and writing content in four languages – Estonian, Russian, English and German – and I understand both the Estonian market and the international context. That means your website copy never reads like a "translated text" in any language version – each one is written as if it were the original.
+I've spent over 15 years translating, proofreading and writing content in three languages – Russian, English and German – and I understand both the Estonian market and the international context. That means your website copy never reads like a "translated text" in any language version – each one is written as if it were the original.
 
 Don't miss out on what solid, search-friendly content can do for your business. [Get in touch](/en/contact/) for a quote on your website copy.

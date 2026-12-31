@@ -58,7 +58,7 @@ export const ui: Record<Locale, Dict> = {
       error: 'Midagi läks valesti. Proovi palun uuesti või kirjuta otse olga@copywriting.ee.',
     },
     home: {
-      badges: ['15+ aastat kogemust', '4 keelt', 'Magistrikraad keeleteaduses', '100% inimese kirjutatud'],
+      badges: ['15+ aastat kogemust', '3 keelt', 'Magistrikraad keeleteaduses', '100% inimese kirjutatud'],
       ctaServices: 'Vaata teenuseid',
       ctaContact: 'Küsi hinnapakkumist',
       servicesHeading: 'Meie teenused',
@@ -87,7 +87,7 @@ export const ui: Record<Locale, Dict> = {
       error: 'Something went wrong. Please try again or email olga@copywriting.ee directly.',
     },
     home: {
-      badges: ['15+ years of experience', '4 languages', "Master's in linguistics", '100% human-written'],
+      badges: ['15+ years of experience', '3 languages', "Master's in linguistics", '100% human-written'],
       ctaServices: 'See services',
       ctaContact: 'Get a quote',
       servicesHeading: 'Our services',
@@ -116,7 +116,7 @@ export const ui: Record<Locale, Dict> = {
       error: 'Что-то пошло не так. Попробуйте снова или напишите на olga@copywriting.ee.',
     },
     home: {
-      badges: ['15+ лет опыта', '4 языка', 'Степень магистра лингвистики', '100% написано человеком'],
+      badges: ['15+ лет опыта', '3 языка', 'Степень магистра лингвистики', '100% написано человеком'],
       ctaServices: 'Смотреть услуги',
       ctaContact: 'Узнать стоимость',
       servicesHeading: 'Предлагаемые услуги',
