@@ -108,6 +108,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
   );
 
   if (!emailResponse.ok) {
+    console.log('Email Sending API error', emailResponse.status, await emailResponse.text());
     return new Response(JSON.stringify({ success: false, error: 'Failed to send message.' }), {
       status: 502,
       headers: { 'content-type': 'application/json' },
