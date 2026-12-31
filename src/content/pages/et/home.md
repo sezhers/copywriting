@@ -15,6 +15,8 @@ Hei!
 
 Olen üle 15-aastase kogemusega sõnavõlur, kes valdab vabalt vene, inglise ja saksa keelt nii kõnes kui kirjas. Täpsemalt aga multifunktsionaalne keeleteadlane, kes on viimastel aastatel tugevalt sisukirjutamisele pühendunud.
 
+Lisaks tööle tõlkija, toimetaja ja copywriterina annan ma ka inglise keele tunde, mis hoiab mu keeletunnetuse teravana ja annab sügavama arusaama keele nüanssidest.
+
 Olen alati valmis uuteks väljakutseteks, seega ootan heameelega kirju sinu mõtete kohta, mida tuleb sõnadesse panna!
 
 Head,
