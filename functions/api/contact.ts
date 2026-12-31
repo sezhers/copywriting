@@ -91,8 +91,8 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
         'content-type': 'application/json',
       },
       body: JSON.stringify({
-        from: env.CONTACT_FROM_EMAIL,
-        to: env.CONTACT_TO_EMAIL,
+        from: env.CONTACT_FROM_EMAIL.trim(),
+        to: env.CONTACT_TO_EMAIL.trim(),
         headers: { 'Reply-To': email },
         subject: subject ? `[copywriting.ee] ${subject}` : '[copywriting.ee] New contact form message',
         html: `
