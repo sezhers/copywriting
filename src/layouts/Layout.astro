@@ -2,7 +2,7 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { paths, type Locale } from '../i18n/ui';
-import { SITE_URL, SITE_NAME } from '../consts';
+import { SITE_URL, SITE_NAME, CONTACT_EMAIL, LINKEDIN_URL } from '../consts';
 import '../styles/global.css';
 
 interface Props {
@@ -22,6 +22,27 @@ const alternates = (Object.keys(paths) as Locale[]).map((l) => ({
   lang: l,
   href: new URL(paths[l][pageKey as keyof (typeof paths)['et']], SITE_URL).toString(),
 }));
+
+const ogLocales: Record<Locale, string> = { et: 'et_EE', en: 'en_US', ru: 'ru_RU' };
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: SITE_NAME,
+  url: canonicalURL.toString(),
+  image: new URL('/og-image.png', SITE_URL).toString(),
+  logo: new URL('/apple-touch-icon.png', SITE_URL).toString(),
+  description,
+  email: CONTACT_EMAIL,
+  areaServed: 'EE',
+  sameAs: [LINKEDIN_URL],
+  inLanguage: locale,
+  founder: {
+    '@type': 'Person',
+    name: 'Olga Ivanova',
+    jobTitle: 'Copywriter, translator and proofreader',
+  },
+};
 ---
 
 <!doctype html>
@@ -42,8 +63,11 @@ const alternates = (Object.keys(paths) as Locale[]).map((l) => ({
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:image" content={new URL('/og-image.png', SITE_URL)} />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:locale" content={ogLocales[locale]} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={new URL('/og-image.png', SITE_URL)} />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
   <body>
     <a class="skip-link" href="#content">Skip to content</a>

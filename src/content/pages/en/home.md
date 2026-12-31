@@ -1,7 +1,7 @@
 ---
 title: "Content Creation in Russian, English & German"
 description: "Great, clear content is a powerful tool for achieving the results you want. Translation, proofreading and SEO copywriting in three languages."
-h1: "Welcome!"
+h1: "SEO copywriting, translation and proofreading"
 tagline: "Clear, persuasive content that speaks to your customer — in Russian, English and German."
 ---
 

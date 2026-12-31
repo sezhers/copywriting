@@ -1,7 +1,7 @@
 ---
 title: "Sisuloome vene, inglise ja saksa keeles"
 description: "Hea ja selge sisu on võimas tööriist sinu soovitud tulemuste saavutamiseks. Tõlkimine, toimetamine ja SEO copywriting kolmes keeles."
-h1: "Tere tulemast!"
+h1: "SEO copywriting, tõlkimine ja toimetamine"
 tagline: "Selge ja veenev sisu, mis räägib sinu kliendiga — vene, inglise ja saksa keeles."
 ---
 
