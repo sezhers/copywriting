@@ -36,11 +36,12 @@ This builds the site and serves it (including `/functions`) through `wrangler pa
 | Variable | Purpose |
 |---|---|
 | `TURNSTILE_SECRET_KEY` | Secret key from the Cloudflare Turnstile dashboard |
-| `RESEND_API_KEY` | API key from resend.com |
+| `CF_EMAIL_API_TOKEN` | Cloudflare API token with "Email Sending: Edit" permission, scoped to the account |
+| `CF_ACCOUNT_ID` | Cloudflare account ID that owns the `copywriting.ee` Email Sending domain |
 | `CONTACT_TO_EMAIL` | Where contact form submissions are delivered, e.g. `olga@copywriting.ee` |
-| `CONTACT_FROM_EMAIL` | A "from" address on a domain verified with Resend |
+| `CONTACT_FROM_EMAIL` | A "from" address on a domain onboarded to Cloudflare Email Sending (`wrangler email sending enable copywriting.ee`) |
 
-Also replace the placeholder public site key in `src/consts.ts` (`TURNSTILE_SITE_KEY`) with the real Turnstile site key — it currently uses Cloudflare's published test key, which always passes verification and must not be used in production.
+Email is sent via Cloudflare's own Email Service (not a third-party provider) — no Resend account needed.
 
 ## Deploy
 

@@ -1,15 +1,17 @@
 // Cloudflare Pages Function — handles POST /api/contact
-// Verifies a Cloudflare Turnstile token, then sends the message via the Resend API.
+// Verifies a Cloudflare Turnstile token, then sends the message via Cloudflare's own Email Sending API.
 //
 // Required environment variables / secrets (set in the Cloudflare Pages project):
 //   TURNSTILE_SECRET_KEY   secret key from the Turnstile dashboard
-//   RESEND_API_KEY         API key from https://resend.com
+//   CF_EMAIL_API_TOKEN     Cloudflare API token with "Email Sending: Edit" permission
+//   CF_ACCOUNT_ID          Cloudflare account ID that owns the copywriting.ee Email Sending domain
 //   CONTACT_TO_EMAIL       destination address, e.g. olga@copywriting.ee
-//   CONTACT_FROM_EMAIL     a "from" address on a domain verified with Resend
+//   CONTACT_FROM_EMAIL     a "from" address on a domain onboarded to Cloudflare Email Sending
 
 interface Env {
   TURNSTILE_SECRET_KEY: string;
-  RESEND_API_KEY: string;
+  CF_EMAIL_API_TOKEN: string;
+  CF_ACCOUNT_ID: string;
   CONTACT_TO_EMAIL: string;
   CONTACT_FROM_EMAIL: string;
 }
@@ -80,26 +82,30 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
   const escapeHtml = (value: string) =>
     value.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] as string);
 
-  const emailResponse = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${env.RESEND_API_KEY}`,
-      'content-type': 'application/json',
+  const emailResponse = await fetch(
+    `https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/email/sending/send`,
+    {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${env.CF_EMAIL_API_TOKEN}`,
+        'content-type': 'application/json',
+      },
+      body: JSON.stringify({
+        from: env.CONTACT_FROM_EMAIL,
+        to: env.CONTACT_TO_EMAIL,
+        headers: { 'Reply-To': email },
+        subject: subject ? `[copywriting.ee] ${subject}` : '[copywriting.ee] New contact form message',
+        html: `
+          <p><strong>Name:</strong> ${escapeHtml(name)}</p>
+          <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+          <p><strong>Subject:</strong> ${escapeHtml(subject)}</p>
+          <p><strong>Message:</strong></p>
+          <p>${escapeHtml(message).replace(/\n/g, '<br>')}</p>
+        `,
+        text: `Name: ${name}\nEmail: ${email}\nSubject: ${subject}\n\n${message}`,
+      }),
     },
-    body: JSON.stringify({
-      from: env.CONTACT_FROM_EMAIL,
-      to: env.CONTACT_TO_EMAIL,
-      reply_to: email,
-      subject: subject ? `[copywriting.ee] ${subject}` : '[copywriting.ee] New contact form message',
-      html: `
-        <p><strong>Name:</strong> ${escapeHtml(name)}</p>
-        <p><strong>Email:</strong> ${escapeHtml(email)}</p>
-        <p><strong>Subject:</strong> ${escapeHtml(subject)}</p>
-        <p><strong>Message:</strong></p>
-        <p>${escapeHtml(message).replace(/\n/g, '<br>')}</p>
-      `,
-    }),
-  });
+  );
 
   if (!emailResponse.ok) {
     return new Response(JSON.stringify({ success: false, error: 'Failed to send message.' }), {
