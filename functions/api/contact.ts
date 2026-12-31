@@ -82,6 +82,13 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
   const escapeHtml = (value: string) =>
     value.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] as string);
 
+  console.log('Env check', {
+    to: JSON.stringify(env.CONTACT_TO_EMAIL),
+    from: JSON.stringify(env.CONTACT_FROM_EMAIL),
+    accountIdLength: env.CF_ACCOUNT_ID?.length,
+    tokenLength: env.CF_EMAIL_API_TOKEN?.length,
+  });
+
   const emailResponse = await fetch(
     `https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/email/sending/send`,
     {
