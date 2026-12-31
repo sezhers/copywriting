@@ -8,4 +8,14 @@ Tõlketeenust esimest korda tellimisel võid sa imestada, kuidas tõlke mahtu ja
 
 Euroopas on tõlke ühe lehekülje standardiks 1800 sümbolit koos tühikutega, ehk tõlketeenuse maksumuse arvutamiseks võetakse algtekstis sisalduvate sümbolite arvu koos tühikutega, mida igaüks saab vaadata misiganes teksti sõnaloenduri rakenduse abil. Nii lihtne see ongi!
 
+## Mida tõlketeenus sisaldab
+
+- Tõlkimine vene, inglise ja saksa keelesuundadel (mõlemas suunas).
+- Terminoloogia ja stiili kohandamine vastavalt sihtkeelele ja -turule — mitte sõnasõnaline masintõlge.
+- Vajadusel viimistletud ja korrektuuritud lõppteksti.
+
+## Kellele see sobib
+
+Veebilehtedele, tootekirjeldustele, lepingutele ja muule äritekstile, mis peab kõlama loomulikuna, mitte tõlgitud tunduma.
+
 [Võta ühendust](/vota-uhendust/) ja küsi hinnapakkumist oma tõlketöö jaoks.

@@ -2,6 +2,7 @@
 title: "Content Creation in Russian, Estonian, English & German"
 description: "Great, clear content is a powerful tool for achieving the results you want. Translation, proofreading and SEO copywriting in four languages."
 h1: "Welcome!"
+tagline: "Clear, persuasive content that speaks to your customer — in Estonian, Russian, English and German."
 ---
 
 Great and clear content is a very powerful tool for achieving the results you want, and that is exactly what I'm good at creating.

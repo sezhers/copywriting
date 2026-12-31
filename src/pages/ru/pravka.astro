@@ -1,6 +1,7 @@
 ---
 import { getEntry, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
 
 const entry = await getEntry('pages', 'ru/pravka');
 if (!entry) throw new Error('Missing content entry: ru/pravka');
@@ -8,6 +9,9 @@ const { Content } = await render(entry);
 ---
 
 <Layout locale="ru" pageKey="proofreading" title={entry.data.title} description={entry.data.description}>
-  <h1>{entry.data.h1}</h1>
-  <Content />
+  <div class="page-card">
+    <span class="page-icon"><Icon name="edit" /></span>
+    <h1>{entry.data.h1}</h1>
+    <Content />
+  </div>
 </Layout>

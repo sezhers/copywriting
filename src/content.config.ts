@@ -8,6 +8,7 @@ const pages = defineCollection({
     title: z.string(),
     description: z.string(),
     h1: z.string(),
+    tagline: z.string().optional(),
   }),
 });
 

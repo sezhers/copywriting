@@ -4,15 +4,51 @@ import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import ServicesSection from '../../components/ServicesSection.astro';
 import olgaPhoto from '../../assets/images/olga.jpg';
+import { ui, paths } from '../../i18n/ui';
 
 const entry = await getEntry('pages', 'en/home');
 if (!entry) throw new Error('Missing content entry: en/home');
 const { Content } = await render(entry);
+
+const t = ui.en.home;
+const p = paths.en;
 ---
 
-<Layout locale="en" pageKey="home" title={entry.data.title} description={entry.data.description}>
-  <h1>{entry.data.h1}</h1>
-  <Image src={olgaPhoto} alt="Olga Ivanova" width={320} height={320} class="bio-photo" />
-  <Content />
-  <ServicesSection locale="en" heading="Our services" />
+<Layout locale="en" pageKey="home" title={entry.data.title} description={entry.data.description} fullBleed>
+  <div class="band hero-band">
+    <div class="wrap">
+      <h1>{entry.data.h1}</h1>
+      {entry.data.tagline && <p class="hero-lead">{entry.data.tagline}</p>}
+      <ul class="badges">
+        {t.badges.map((b) => <li>{b}</li>)}
+      </ul>
+      <div class="button-row">
+        <a class="button" href={p.contact}>{t.ctaContact}</a>
+        <a class="button button--outline" href={p.seo}>{t.ctaServices}</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="about-card">
+        <Image src={olgaPhoto} alt="Olga Ivanova" width={320} height={320} class="bio-photo" />
+        <Content />
+      </div>
+    </div>
+  </div>
+
+  <div class="band band--tint">
+    <div class="wrap">
+      <ServicesSection locale="en" heading={t.servicesHeading} />
+    </div>
+  </div>
+
+  <div class="band band--accent cta-band">
+    <div class="wrap">
+      <h2>{t.finalHeading}</h2>
+      <p>{t.finalBody}</p>
+      <a class="button" href={p.contact}>{t.finalButton}</a>
+    </div>
+  </div>
 </Layout>

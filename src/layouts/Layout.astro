@@ -10,9 +10,10 @@ interface Props {
   pageKey: keyof (typeof paths)['et'];
   title: string;
   description: string;
+  fullBleed?: boolean;
 }
 
-const { locale, pageKey, title, description } = Astro.props;
+const { locale, pageKey, title, description, fullBleed = false } = Astro.props;
 
 const canonicalPath = paths[locale][pageKey as keyof (typeof paths)['et']];
 const canonicalURL = new URL(canonicalPath, SITE_URL);
@@ -43,7 +44,7 @@ const alternates = (Object.keys(paths) as Locale[]).map((l) => ({
   <body>
     <a class="skip-link" href="#content">Skip to content</a>
     <Header locale={locale} pageKey={pageKey} />
-    <main id="content">
+    <main id="content" class:list={[{ 'main--plain': !fullBleed }]}>
       <slot />
     </main>
     <Footer locale={locale} />
