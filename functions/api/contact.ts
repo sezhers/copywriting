@@ -100,7 +100,6 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
       body: JSON.stringify({
         from: env.CONTACT_FROM_EMAIL.trim(),
         to: env.CONTACT_TO_EMAIL.trim(),
-        headers: { 'Reply-To': email },
         subject: subject ? `[copywriting.ee] ${subject}` : '[copywriting.ee] New contact form message',
         html: `
           <p><strong>Name:</strong> ${escapeHtml(name)}</p>
