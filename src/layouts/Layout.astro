@@ -34,9 +34,12 @@ const structuredData = {
   logo: new URL('/apple-touch-icon.png', SITE_URL).toString(),
   description,
   email: CONTACT_EMAIL,
+  address: {
+    '@type': 'PostalAddress',
+    addressCountry: 'EE',
+  },
   areaServed: 'EE',
   sameAs: [LINKEDIN_URL],
-  inLanguage: locale,
   founder: {
     '@type': 'Person',
     name: 'Olga Ivanova',
